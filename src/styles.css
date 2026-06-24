@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-ember: var(--ember);
+  --color-blood: var(--blood);
+  --color-royal: var(--royal);
+  --color-emerald-deep: var(--emerald-deep);
+  --font-display: "Cinzel", serif;
+  --font-body: "Cinzel", serif;
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(0.12 0.015 50);
+  --foreground: oklch(0.95 0.02 80);
+  --card: oklch(0.16 0.02 50);
+  --card-foreground: oklch(0.95 0.02 80);
+  --primary: oklch(0.78 0.15 75);
+  --primary-foreground: oklch(0.12 0.015 50);
+  --secondary: oklch(0.22 0.03 50);
+  --secondary-foreground: oklch(0.95 0.02 80);
+  --muted: oklch(0.2 0.02 50);
+  --muted-foreground: oklch(0.7 0.03 75);
+  --accent: oklch(0.78 0.15 75);
+  --accent-foreground: oklch(0.12 0.015 50);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.3 0.05 65 / 0.4);
+  --input: oklch(0.25 0.03 50);
+  --ring: oklch(0.78 0.15 75);
+
+  --gold: oklch(0.72 0.14 75);
+  --gold-bright: oklch(0.85 0.17 85);
+  --ember: oklch(0.7 0.2 45);
+  --blood: oklch(0.35 0.15 25);
+  --royal: oklch(0.3 0.12 265);
+  --emerald-deep: oklch(0.35 0.1 165);
+
+  --gradient-gold: linear-gradient(180deg, oklch(0.9 0.16 90), oklch(0.65 0.15 70));
+  --gradient-card-red: linear-gradient(180deg, oklch(0.25 0.12 25) 0%, oklch(0.15 0.08 25) 100%);
+  --gradient-card-blue: linear-gradient(180deg, oklch(0.25 0.1 265) 0%, oklch(0.15 0.06 265) 100%);
+  --gradient-card-purple: linear-gradient(180deg, oklch(0.25 0.1 310) 0%, oklch(0.15 0.06 310) 100%);
+  --gradient-card-green: linear-gradient(180deg, oklch(0.25 0.1 165) 0%, oklch(0.15 0.06 165) 100%);
+  --gradient-card-orange: linear-gradient(180deg, oklch(0.3 0.14 50) 0%, oklch(0.16 0.08 40) 100%);
+
+  --shadow-gold: 0 0 24px oklch(0.78 0.15 75 / 0.4);
+  --shadow-card: 0 8px 32px oklch(0 0 0 / 0.6), inset 0 0 0 1px oklch(0.78 0.15 75 / 0.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(ellipse at top, oklch(0.2 0.05 50 / 0.4), transparent 60%),
+      radial-gradient(ellipse at bottom, oklch(0.18 0.08 30 / 0.3), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+@utility text-silver-gradient {
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 50%, #64748b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+@utility panel-frame {
+  position: relative;
+  background: var(--card-gradient, linear-gradient(180deg, oklch(0.18 0.02 50), oklch(0.1 0.015 50)));
+  border: 1px solid oklch(0.78 0.15 75 / 0.35);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+@utility panel-header {
+  background: linear-gradient(180deg, var(--header-color, oklch(0.3 0.1 50)) 0%, var(--header-color-end, oklch(0.18 0.06 50)) 100%);
+  border-bottom: 1px solid oklch(0.78 0.15 75 / 0.4);
+}
